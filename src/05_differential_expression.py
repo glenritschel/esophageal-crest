@@ -8,7 +8,8 @@ N_TOP_GENES = 150
 
 def main():
     print("=" * 60)
-    print("RAYNAUD'S CREST PIPELINE - Script 05: Differential Expression")
+    print("ESOPHAGEAL DYSMOTILITY CREST PIPELINE")
+    print("Script 05: Differential Expression")
     print("=" * 60)
     in_path = os.path.join(PROCESSED_DIR, "adata_scored.h5ad")
     if not os.path.exists(in_path):
@@ -23,9 +24,10 @@ def main():
     else:
         sc.pp.normalize_total(adata, target_sum=1e4)
         sc.pp.log1p(adata)
-    print("\n[2/4] Running Wilcoxon DE...")
-    sc.tl.rank_genes_groups(adata, groupby="leiden", method="wilcoxon", use_raw=False, key_added="rank_genes_groups", pts=True)
-    print("  DE complete:", n_clusters, "clusters x", adata.n_vars, "genes =", n_clusters * adata.n_vars, "pairs")
+    print("\n[2/4] Running Wilcoxon DE (cluster vs rest)...")
+    sc.tl.rank_genes_groups(adata, groupby="leiden", method="wilcoxon",
+                            use_raw=False, key_added="rank_genes_groups", pts=True)
+    print("  DE complete:", n_clusters, "clusters x", adata.n_vars, "genes")
     print("\n[3/4] Extracting top", N_TOP_GENES, "up + down per cluster...")
     result = adata.uns["rank_genes_groups"]
     rows = []
@@ -33,35 +35,42 @@ def main():
         genes = result["names"][cl]
         scores = result["scores"][cl]
         pvals = result["pvals_adj"][cl]
-        cl_df = pd.DataFrame({"cluster": cl, "gene": genes, "score": scores, "pval_adj": pvals})
-        top_up = cl_df.nlargest(N_TOP_GENES, "score").copy()
+        df_cl = pd.DataFrame({"cluster": cl, "gene": genes, "score": scores, "pval_adj": pvals})
+        top_up = df_cl.nlargest(N_TOP_GENES, "score").copy()
         top_up["direction"] = "up"
-        top_down = cl_df.nsmallest(N_TOP_GENES, "score").copy()
+        top_down = df_cl.nsmallest(N_TOP_GENES, "score").copy()
         top_down["direction"] = "down"
         rows.extend([top_up, top_down])
     top_genes_df = pd.concat(rows, ignore_index=True)
     print("  Extracted", len(top_genes_df), "gene-cluster pairs")
-    pro_clusters = list(adata.uns.get("pro_raynaud_clusters", []))
+    # Focused DE on pro-dysmotility clusters
+    pro_clusters = list(adata.uns.get("pro_esophageal_clusters", []))
     if pro_clusters:
-        pro_clusters_str = [str(c) for c in pro_clusters]
-        adata.obs["pro_raynaud_group"] = adata.obs["leiden"].apply(lambda x: "pro_raynaud" if str(x) in pro_clusters_str else "other")
-        print("  Running focused DE: pro-Raynaud clusters", pro_clusters_str, "vs rest...")
-        sc.tl.rank_genes_groups(adata, groupby="pro_raynaud_group", groups=["pro_raynaud"], reference="other", method="wilcoxon", use_raw=False, key_added="rank_genes_proraynaud")
-        pr_result = adata.uns["rank_genes_proraynaud"]
-        pr_df = pd.DataFrame({"gene": pr_result["names"]["pro_raynaud"], "score": pr_result["scores"]["pro_raynaud"], "pval_adj": pr_result["pvals_adj"]["pro_raynaud"]}).sort_values("score", ascending=False)
-        pr_df.to_csv(os.path.join(PROCESSED_DIR, "de_proraynaud_vs_rest.csv"), index=False)
-        print("  Pro-Raynaud DE saved.")
+        pro_str = [str(c) for c in pro_clusters]
+        adata.obs["pro_esophageal_group"] = adata.obs["leiden"].apply(
+            lambda x: "pro_esophageal" if str(x) in pro_str else "other")
+        print("  Focused DE: pro-dysmotility clusters", pro_str, "vs rest...")
+        sc.tl.rank_genes_groups(adata, groupby="pro_esophageal_group",
+                                groups=["pro_esophageal"], reference="other",
+                                method="wilcoxon", use_raw=False,
+                                key_added="rank_genes_proesophageal")
+        pr = adata.uns["rank_genes_proesophageal"]
+        pr_df = pd.DataFrame({
+            "gene": pr["names"]["pro_esophageal"],
+            "score": pr["scores"]["pro_esophageal"],
+            "pval_adj": pr["pvals_adj"]["pro_esophageal"]
+        }).sort_values("score", ascending=False)
+        pr_df.to_csv(os.path.join(PROCESSED_DIR, "de_proesophageal_vs_rest.csv"), index=False)
+        print("  Pro-dysmotility DE saved.")
     else:
-        print("  No pro-Raynaud clusters — skipping focused DE.")
+        print("  No pro-dysmotility clusters in uns — skipping focused DE.")
     print("\n[4/4] Saving...")
     de_path = os.path.join(PROCESSED_DIR, "de_top_genes.csv")
-    adata_path = os.path.join(PROCESSED_DIR, "adata_de.h5ad")
     top_genes_df.to_csv(de_path, index=False)
-    adata.write_h5ad(adata_path)
+    adata.write_h5ad(os.path.join(PROCESSED_DIR, "adata_de.h5ad"))
     print("\n" + "=" * 60)
     print("Script 05 complete.")
     print("  Top gene lists:", de_path)
-    print("  DE object:", adata_path)
     print("=" * 60)
 
 if __name__ == "__main__":

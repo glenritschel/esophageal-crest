@@ -9,7 +9,7 @@ os.makedirs(PROCESSED_DIR, exist_ok=True)
 NCBI_ESEARCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
 NCBI_DELAY = 0.4
 NCBI_EMAIL = "glen.ritschel@ritschelresearch.com"
-NOVELTY_WEIGHTS = {"NOVEL_ALL": 3.0, "NOVEL_RAYNAUD": 1.5, "KNOWN": 1.0}
+NOVELTY_WEIGHTS = {"NOVEL_ALL": 3.0, "NOVEL_ESOPHAGEAL": 1.5, "KNOWN": 1.0}
 PATENT_WATCH_MIN_REVERSAL = 20.0
 PATENT_WATCH_MIN_CLUSTERS = 2
 
@@ -24,7 +24,6 @@ MOA_REFERENCE = {
     "as-605240": "PI3K-gamma inhibitor",
     "tg-101348": "JAK2 inhibitor (fedratinib)",
     "fedratinib": "JAK2 inhibitor",
-    "palbociclib": "CDK4/6 inhibitor",
     "radicicol": "HSP90 inhibitor",
     "geldanamycin": "HSP90 inhibitor",
     "withaferin-a": "NF-kB/HSP90 inhibitor",
@@ -43,18 +42,34 @@ MOA_REFERENCE = {
     "wz-4-145": "CDK8 inhibitor",
     "saracatinib": "SRC/ALK2 dual inhibitor",
     "alvocidib": "CDK1/2/4/6/9 inhibitor (flavopiridol)",
-    "fasudil": "ROCK inhibitor",
-    "sildenafil": "PDE5 inhibitor",
+    "at-7519": "CDK1/2/4/6/9 inhibitor",
+    "pf-431396": "FAK/PYK2 inhibitor",
+    "azd-5438": "CDK inhibitor",
+    "azd-7762": "CHK1/2 inhibitor",
+    "ql-xii-47": "MELK/FLT3 inhibitor",
+    "palbociclib": "CDK4/6 inhibitor",
+    "nintedanib": "FGFR/PDGFR/VEGFR inhibitor",
     "imatinib": "BCR-ABL/PDGFR/KIT inhibitor",
     "dasatinib": "SRC/BCR-ABL inhibitor",
+    "nilotinib": "BCR-ABL inhibitor",
+    "fasudil": "ROCK inhibitor",
+    "y-27632": "ROCK inhibitor",
+    "sb-505124": "TGF-beta receptor (ALK4/5/7) inhibitor",
+    "sb-431542": "TGF-beta receptor (ALK5) inhibitor",
+    "galunisertib": "TGF-beta receptor (ALK5) inhibitor",
+    "pirfenidone": "TGF-beta / anti-fibrotic",
     "mitoxantrone": "Topoisomerase II inhibitor",
     "plx-4720": "BRAF V600E inhibitor",
-    "ql-xii-47": "MELK/FLT3 inhibitor",
     "pi-103": "PI3K/mTOR dual inhibitor",
+    "i-bet151": "BET bromodomain inhibitor",
+    "jq1": "BET bromodomain inhibitor",
+    "linifanib": "VEGFR/PDGFR inhibitor",
+    "foretinib": "MET/VEGFR2 inhibitor",
 }
 
 def pubmed_hit_count(query, retries=3):
-    params = {"db": "pubmed", "term": query, "rettype": "count", "retmode": "json", "email": NCBI_EMAIL}
+    params = {"db": "pubmed", "term": query, "rettype": "count",
+              "retmode": "json", "email": NCBI_EMAIL}
     for attempt in range(retries):
         try:
             resp = requests.get(NCBI_ESEARCH, params=params, timeout=10)
@@ -69,24 +84,29 @@ def pubmed_hit_count(query, retries=3):
                 return -1
 
 def assess_novelty(compound_name):
-    name_q = '"' + compound_name + '"'
-    hits_raynaud = pubmed_hit_count(name_q + ' AND (Raynaud OR "Raynaud\'s phenomenon")')
-    hits_ssc = pubmed_hit_count(name_q + ' AND ("systemic sclerosis" OR scleroderma)')
-    hits_vasc = pubmed_hit_count(name_q + ' AND (vasospasm OR vasoconstriction OR "endothelial dysfunction")')
-    if hits_raynaud == 0 and hits_ssc == 0 and hits_vasc == 0:
+    q = '"' + compound_name + '"'
+    hits_esoph = pubmed_hit_count(q + ' AND ("esophageal dysmotility" OR "esophageal motility" OR dysphagia)')
+    hits_ssc   = pubmed_hit_count(q + ' AND ("systemic sclerosis" OR scleroderma)')
+    hits_sm    = pubmed_hit_count(q + ' AND ("smooth muscle" OR "smooth muscle atrophy" OR dysmotility)')
+    if hits_esoph == 0 and hits_ssc == 0 and hits_sm == 0:
         tier = "NOVEL_ALL"
-    elif hits_raynaud == 0 and hits_ssc == 0:
-        tier = "NOVEL_RAYNAUD"
+    elif hits_esoph == 0 and hits_ssc == 0:
+        tier = "NOVEL_ESOPHAGEAL"
     else:
         tier = "KNOWN"
-    return {"compound": compound_name, "hits_raynaud": hits_raynaud, "hits_ssc": hits_ssc, "hits_vasospasm": hits_vasc, "novelty_tier": tier}
+    return {"compound": compound_name,
+            "hits_esophageal": hits_esoph,
+            "hits_ssc": hits_ssc,
+            "hits_smooth_muscle": hits_sm,
+            "novelty_tier": tier}
 
-def lookup_moa(compound_name):
-    return MOA_REFERENCE.get(compound_name.lower().strip(), "unknown")
+def lookup_moa(name):
+    return MOA_REFERENCE.get(name.lower().strip(), "unknown")
 
 def main():
     print("=" * 60)
-    print("RAYNAUD'S CREST PIPELINE - Script 07: Novelty & Priority Scoring")
+    print("ESOPHAGEAL DYSMOTILITY CREST PIPELINE")
+    print("Script 07: Novelty & Priority Scoring")
     print("=" * 60)
     cand_path = os.path.join(PROCESSED_DIR, "lincs_candidates.csv")
     if not os.path.exists(cand_path):
@@ -101,9 +121,12 @@ def main():
     for i, row in candidates.iterrows():
         compound = row["compound"]
         print("  [" + str(i+1) + "/" + str(len(candidates)) + "] " + compound + "...", end=" ", flush=True)
-        novelty = assess_novelty(compound)
-        novelty_rows.append(novelty)
-        print(novelty["novelty_tier"], "(R:" + str(novelty["hits_raynaud"]) + ", SSc:" + str(novelty["hits_ssc"]) + ", V:" + str(novelty["hits_vasospasm"]) + ")")
+        nov = assess_novelty(compound)
+        novelty_rows.append(nov)
+        print(nov["novelty_tier"],
+              "(E:" + str(nov["hits_esophageal"]) +
+              ", SSc:" + str(nov["hits_ssc"]) +
+              ", SM:" + str(nov["hits_smooth_muscle"]) + ")")
     novelty_df = pd.DataFrame(novelty_rows)
     novelty_df.to_csv(os.path.join(PROCESSED_DIR, "novelty_raw.csv"), index=False)
     print("\n[3/4] Computing priority scores...")
@@ -111,8 +134,9 @@ def main():
     merged["novelty_tier"] = merged["novelty_tier"].fillna("KNOWN")
     merged["moa"] = merged["compound"].apply(lookup_moa)
     merged["priority_score"] = merged.apply(
-        lambda r: round(r["max_reversal_score"] * NOVELTY_WEIGHTS.get(r["novelty_tier"], 1.0) * r["n_clusters"], 1), axis=1
-    )
+        lambda r: round(r["max_reversal_score"] *
+                        NOVELTY_WEIGHTS.get(r["novelty_tier"], 1.0) *
+                        r["n_clusters"], 1), axis=1)
     merged = merged.sort_values("priority_score", ascending=False)
     tier_counts = merged["novelty_tier"].value_counts()
     print("\n  Novelty breakdown:")
@@ -123,8 +147,13 @@ def main():
         display_cols.insert(2, "best_cluster_celltype")
     print("\n  Top 20 priority candidates:")
     print(merged[display_cols].head(20).round(2).to_string(index=False))
-    patent_watch = merged[(merged["novelty_tier"] == "NOVEL_ALL") & (merged["max_reversal_score"] >= PATENT_WATCH_MIN_REVERSAL) & (merged["n_clusters"] >= PATENT_WATCH_MIN_CLUSTERS)].copy()
-    print("\n  Patent watch list (NOVEL_ALL, reversal>=" + str(PATENT_WATCH_MIN_REVERSAL) + ", clusters>=" + str(PATENT_WATCH_MIN_CLUSTERS) + "):", len(patent_watch), "compounds")
+    patent_watch = merged[
+        (merged["novelty_tier"] == "NOVEL_ALL") &
+        (merged["max_reversal_score"] >= PATENT_WATCH_MIN_REVERSAL) &
+        (merged["n_clusters"] >= PATENT_WATCH_MIN_CLUSTERS)].copy()
+    print("\n  Patent watch list (NOVEL_ALL, reversal>=" +
+          str(PATENT_WATCH_MIN_REVERSAL) + ", clusters>=" +
+          str(PATENT_WATCH_MIN_CLUSTERS) + "):", len(patent_watch), "compounds")
     if not patent_watch.empty:
         print(patent_watch[display_cols].to_string(index=False))
     print("\n[4/4] Saving...")
@@ -132,8 +161,8 @@ def main():
     patent_watch.to_csv(os.path.join(PROCESSED_DIR, "patent_watch.csv"), index=False)
     print("\n" + "=" * 60)
     print("Script 07 complete.")
-    print("  Priority candidates:", len(merged), "->", os.path.join(PROCESSED_DIR, "priority_candidates.csv"))
-    print("  Patent watch:", len(patent_watch), "->", os.path.join(PROCESSED_DIR, "patent_watch.csv"))
+    print("  Priority candidates:", len(merged))
+    print("  Patent watch:", len(patent_watch))
     print("=" * 60)
     print("\nPIPELINE COMPLETE. Review priority_candidates.csv for drug candidates.")
 
