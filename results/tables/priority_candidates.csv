@@ -1,0 +1,49 @@
+compound,max_reversal_score,n_clusters,clusters,best_cluster,best_cluster_celltype,hits_esophageal,hits_ssc,hits_smooth_muscle,novelty_tier,moa,priority_score
+WZ-3105,28.54731253866816,11,"11,16,18,19,2,3,4,5,6,7,8",3,smc_mixed,0,0,0,NOVEL_ALL,SRC/ABL inhibitor,942.1
+WZ-4-145,27.191989687595257,10,"13,15,16,2,3,5,6,7,8,9",3,smc_mixed,0,0,0,NOVEL_ALL,CDK8 inhibitor,815.8
+PD-0325901,27.579992480880083,9,"13,14,15,16,17,18,19,2,8",15,smc_mixed,0,0,0,NOVEL_ALL,MEK1/2 inhibitor,744.7
+AZD-7762,27.38523504148103,8,"0,10,12,14,15,18,19,9",12,smc,0,0,0,NOVEL_ALL,CHK1/2 inhibitor,657.2
+PF-431396,23.852788837919626,8,"10,13,15,16,3,5,6,9",16,myofibroblast,0,0,0,NOVEL_ALL,FAK/PYK2 inhibitor,572.5
+AS-605240,30.14636560131042,12,"10,11,13,14,15,16,18,19,2,4,5,8",13,myofibroblast,0,0,3,NOVEL_ESOPHAGEAL,PI3K-gamma inhibitor,542.6
+mitoxantrone,31.373612626415188,15,"0,1,10,11,12,14,15,18,19,2,3,4,5,7,9",12,smc,1,4,4,KNOWN,Topoisomerase II inhibitor,470.6
+gefitinib,29.443222044155707,15,"11,13,14,15,16,18,19,2,3,4,5,6,7,8,9",2,fibroblast_mixed,9,1,23,KNOWN,EGFR inhibitor,441.6
+CGP-60474,26.55186655328872,5,"11,2,3,6,7",11,enteric_glia,0,0,0,NOVEL_ALL,CDK1/2 inhibitor,398.3
+AZD-5438,24.337556511938107,5,"11,19,2,3,9",11,enteric_glia,0,0,0,NOVEL_ALL,CDK inhibitor,365.1
+radicicol,27.618305402530567,12,"0,1,10,12,13,14,15,16,17,18,19,9",13,myofibroblast,0,1,9,KNOWN,HSP90 inhibitor,331.4
+QL-XII-47,27.259416280939103,4,"0,1,12,4",12,smc,0,0,0,NOVEL_ALL,MELK/FLT3 inhibitor,327.1
+alvocidib,25.15092029468349,8,"11,17,18,2,3,4,6,7",11,enteric_glia,0,0,6,NOVEL_ESOPHAGEAL,CDK1/2/4/6/9 inhibitor (flavopiridol),301.8
+PD-184352,24.902101657889816,4,"1,13,5,7",1,fibroblast,0,0,0,NOVEL_ALL,MEK1/2 inhibitor,298.8
+canertinib,28.359684819566866,10,"11,14,15,16,18,19,2,4,7,8",11,enteric_glia,0,1,0,KNOWN,Pan-EGFR inhibitor,283.6
+selumetinib,24.337556511938107,10,"11,13,14,18,19,2,5,6,8,9",11,enteric_glia,0,2,2,KNOWN,MEK1/2 inhibitor,243.4
+LDN-193189,29.54264875431936,5,"12,14,4,5,6",12,smc,0,0,7,NOVEL_ESOPHAGEAL,BMP receptor ALK2/ALK3 inhibitor,221.6
+XMD-1150,29.538055432011973,2,"0,1",0,fibroblast,0,0,0,NOVEL_ALL,ERK5 inhibitor,177.2
+geldanamycin,24.771678221349223,6,"17,3,4,5,6,7",3,smc_mixed,0,3,20,KNOWN,HSP90 inhibitor,148.6
+I-BET,21.90197858402361,2,"0,1",0,fibroblast,0,0,0,NOVEL_ALL,unknown,131.4
+AZD-8330,21.841242532780083,2,"13,6",13,myofibroblast,0,0,0,NOVEL_ALL,MEK1/2 inhibitor,131.0
+mocetinostat,28.09763889458012,3,"3,4,5",4,myofibroblast,0,0,6,NOVEL_ESOPHAGEAL,unknown,126.4
+pelitinib,19.78228827402125,2,"0,17",0,fibroblast,0,0,0,NOVEL_ALL,Pan-EGFR inhibitor,118.7
+BI-2536,24.641344212194458,3,"0,1,17",0,fibroblast,0,0,1,NOVEL_ESOPHAGEAL,PLK1 inhibitor,110.9
+I-BET151,22.86023017006257,3,"0,1,17",0,fibroblast,0,0,1,NOVEL_ESOPHAGEAL,BET bromodomain inhibitor,102.9
+JNK-9L,16.31679574920391,2,"17,6",6,myofibroblast,0,0,0,NOVEL_ALL,unknown,97.9
+linifanib,15.09030185885213,2,"18,9",9,myofibroblast,0,0,0,NOVEL_ALL,VEGFR/PDGFR inhibitor,90.5
+celastrol,23.32485441814486,3,"0,12,17",12,smc,0,3,21,KNOWN,NF-kB/HSP90 inhibitor,70.0
+GSK-2126458,22.93796806517309,1,5,5,myofibroblast,0,0,0,NOVEL_ALL,unknown,68.8
+JW-7-24-1,20.594531042048214,1,0,0,fibroblast,0,0,0,NOVEL_ALL,unknown,61.8
+KIN001-043,20.470234058518376,1,0,0,fibroblast,0,0,0,NOVEL_ALL,unknown,61.4
+foretinib,19.028064202248416,2,"14,19",19,enteric_glia,0,0,1,NOVEL_ESOPHAGEAL,MET/VEGFR2 inhibitor,57.1
+withaferin-a,27.38523504148103,2,"12,4",12,smc,0,1,6,KNOWN,NF-kB/HSP90 inhibitor,54.8
+afatinib,18.14096713099134,3,"10,13,9",13,myofibroblast,4,0,3,KNOWN,Pan-EGFR inhibitor,54.4
+OSI-930,17.990901907178557,1,1,1,fibroblast,0,0,0,NOVEL_ALL,unknown,54.0
+GSK-429286A,17.440236446294403,1,1,1,fibroblast,0,0,0,NOVEL_ALL,unknown,52.3
+saracatinib,23.80320191878222,2,"10,13",13,myofibroblast,0,1,3,KNOWN,SRC/ALK2 dual inhibitor,47.6
+PLX-4720,21.51529966490553,2,"5,7",7,myofibroblast,0,1,0,KNOWN,BRAF V600E inhibitor,43.0
+lapatinib,21.43475334852018,2,"15,8",15,smc_mixed,2,2,8,KNOWN,EGFR/HER2 dual inhibitor,42.9
+WH-4-025,11.724161416451118,1,17,17,fibroblast,0,0,0,NOVEL_ALL,unknown,35.2
+pracinostat,16.381337490995765,1,6,6,myofibroblast,0,0,1,NOVEL_ESOPHAGEAL,unknown,24.6
+PF-562271,15.105159067458684,1,6,6,myofibroblast,0,0,2,NOVEL_ESOPHAGEAL,unknown,22.7
+dasatinib,21.91349476258903,1,15,15,smc_mixed,5,16,41,KNOWN,SRC/BCR-ABL inhibitor,21.9
+nilotinib,21.85864024871593,1,12,12,smc,2,17,18,KNOWN,BCR-ABL inhibitor,21.9
+nintedanib,21.69861223875444,1,1,1,fibroblast,11,245,61,KNOWN,FGFR/PDGFR/VEGFR inhibitor,21.7
+TWS-119,12.615319120367673,1,17,17,fibroblast,0,0,1,NOVEL_ESOPHAGEAL,unknown,18.9
+erlotinib,15.373660137033337,1,6,6,myofibroblast,9,5,20,KNOWN,unknown,15.4
+trametinib,11.817792619461532,1,8,8,smc,8,0,8,KNOWN,MEK1/2 inhibitor,11.8

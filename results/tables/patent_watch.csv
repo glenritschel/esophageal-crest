@@ -1,0 +1,13 @@
+compound,max_reversal_score,n_clusters,clusters,best_cluster,best_cluster_celltype,hits_esophageal,hits_ssc,hits_smooth_muscle,novelty_tier,moa,priority_score
+WZ-3105,28.54731253866816,11,"11,16,18,19,2,3,4,5,6,7,8",3,smc_mixed,0,0,0,NOVEL_ALL,SRC/ABL inhibitor,942.1
+WZ-4-145,27.191989687595257,10,"13,15,16,2,3,5,6,7,8,9",3,smc_mixed,0,0,0,NOVEL_ALL,CDK8 inhibitor,815.8
+PD-0325901,27.579992480880083,9,"13,14,15,16,17,18,19,2,8",15,smc_mixed,0,0,0,NOVEL_ALL,MEK1/2 inhibitor,744.7
+AZD-7762,27.38523504148103,8,"0,10,12,14,15,18,19,9",12,smc,0,0,0,NOVEL_ALL,CHK1/2 inhibitor,657.2
+PF-431396,23.852788837919626,8,"10,13,15,16,3,5,6,9",16,myofibroblast,0,0,0,NOVEL_ALL,FAK/PYK2 inhibitor,572.5
+CGP-60474,26.55186655328872,5,"11,2,3,6,7",11,enteric_glia,0,0,0,NOVEL_ALL,CDK1/2 inhibitor,398.3
+AZD-5438,24.337556511938107,5,"11,19,2,3,9",11,enteric_glia,0,0,0,NOVEL_ALL,CDK inhibitor,365.1
+QL-XII-47,27.259416280939103,4,"0,1,12,4",12,smc,0,0,0,NOVEL_ALL,MELK/FLT3 inhibitor,327.1
+PD-184352,24.902101657889816,4,"1,13,5,7",1,fibroblast,0,0,0,NOVEL_ALL,MEK1/2 inhibitor,298.8
+XMD-1150,29.538055432011973,2,"0,1",0,fibroblast,0,0,0,NOVEL_ALL,ERK5 inhibitor,177.2
+I-BET,21.90197858402361,2,"0,1",0,fibroblast,0,0,0,NOVEL_ALL,unknown,131.4
+AZD-8330,21.841242532780083,2,"13,6",13,myofibroblast,0,0,0,NOVEL_ALL,MEK1/2 inhibitor,131.0

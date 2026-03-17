@@ -1,0 +1,4 @@
+resolution,n_clusters,n_subtypes_resolved,n_distinct_best_clusters,separation_score
+0.5,20,5,4,0.8
+0.8,26,5,4,0.8
+1.2,34,5,4,0.8

@@ -1,0 +1,7 @@
+cell_type,n_cells,smooth_muscle_atrophy,fibrosis,enteric_nervous_dysfunction,vasculopathy_ischemia,inflammation_immune
+myofibroblast,18058,0.4898,0.3834,0.0072,0.2214,0.3587
+fibroblast,10189,0.1984,1.3085,0.0502,0.0405,0.18
+smc_mixed,5039,0.1107,0.0851,0.0072,0.1931,0.0633
+smc,1837,2.31,0.6056,0.0128,0.036,0.049
+enteric_glia,1299,0.2119,0.2207,1.1346,0.0247,0.1113
+fibroblast_mixed,1073,0.0807,0.1379,0.1405,0.2226,0.9508
